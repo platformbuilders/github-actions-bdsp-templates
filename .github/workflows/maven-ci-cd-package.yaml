@@ -284,6 +284,9 @@ jobs:
             -Dsonar.language=java
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
             -Dsonar.java.libraries=./lib
+            -Dsonar.java.test.binaries=target/test-classes
+            -Dsonar.java.test.libraries=./lib
+            -Dsonar.java.source=${{ env.JAVA_VERSION }}
 
       - name: SonarQube Quality Gate check
         uses: sonarsource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1
